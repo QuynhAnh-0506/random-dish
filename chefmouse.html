@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Món gợi ý hôm nay</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      text-align: center;
+      padding: 40px;
+    }
+    .container {
+      padding: 20px;
+      border: 2px solid #ffcc99;
+      border-radius: 12px;
+      background: #fff8f0;
+      max-width: 450px;
+      margin: auto;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      color: #ff6600;
+    }
+    #dishImg {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    #suggest {
+      font-size: 22px;
+      font-weight: bold;
+      color: #333;
+    }
+    #desc {
+      font-size: 16px;
+      color: #555;
+      font-style: italic;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background: #ff6600;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #e65c00;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🍴 Món gợi ý hôm nay 🍴</h2>
+    <img id="dishImg" src="" alt="Món ăn">
+    <p id="suggest"></p>
+    <p id="desc"></p>
+    <button onclick="randomDish()">Đổi món khác 🔄</button>
+  </div>
+
+  <script>
+    const dishes = [
+      { name: "Sticky Toffee Pudding", img: "https://drive.google.com/uc?export=view&id=1UZkg-jU38fKdvb0-2NJwyJwk-vCQ8Jjd", desc: "Bánh pudding mềm mịn, phủ sốt caramel đậm đà – món tráng miệng truyền thống của Anh." },
+      { name: "Scone", img: "https://drive.google.com/uc?export=view&id=1TYxrTD6hrNURMKsURxrXJSyd0NZCXHvJ", desc: "Bánh nướng nhỏ xinh, thường ăn kèm mứt và kem tươi – không thể thiếu trong trà chiều kiểu Anh." },
+      { name: "Tiramisu", img: "https://drive.google.com/uc?export=view&id=114Bu0dCoI5pUFZNFfQ4hJyPhz8w7z2FK", desc: "Món bánh Ý nổi tiếng với lớp mascarpone béo ngậy, xen lẫn vị cà phê và cacao thơm lừng." },
+      { name: "Panna Cotta", img: "https://drive.google.com/uc?export=view&id=1qc1LjumzmD5wi5DWm7ZhB6wFVzmUsR2u", desc: "Tráng miệng Ý làm từ kem tươi và sữa, mịn màng tan chảy trong miệng, thường ăn cùng sốt trái cây." },
+      { name: "Crème Brûlée", img: "https://drive.google.com/uc?export=view&id=1ktIo86ejIExC6VUa3LkuI3quTxuXo-vl", desc: "Món Pháp thanh nhã với lớp kem trứng béo mịn, phủ đường caramel giòn tan trên bề mặt." },
+      { name: "Macaron", img: "https://drive.google.com/uc?export=view&id=1HbKFxTKbI4srV1hNeePTM7qlz1VynMbG", desc: "Bánh ngọt Pháp nhỏ nhắn đầy màu sắc, nhân kem mềm mại, giòn bên ngoài – tinh tế và sang chảnh." },
+      { name: "Beef Stroganoff", img: "https://drive.google.com/uc?export=view&id=1K-jL20jlOBuXFPCnJtpIheowonvglgRX", desc: "Món bò sốt kem chua nổi tiếng của Nga, thường ăn cùng mì pasta hoặc cơm trắng." },
+      { name: "Bò lúc lắc", img: "https://drive.google.com/uc?export=view&id=1_26Db0yNsErynHosYpzIw3q3uD2nRYI3", desc: "Thịt bò xào cùng hành tây, ớt chuông, mềm ngọt và đậm đà – món ăn quen thuộc của Việt Nam." },
+      { name: "Salmon Teriyaki", img: "https://drive.google.com/uc?export=view&id=1hF7TJxfpgTOkuBLjb79fP_0F1suBec00", desc: "Cá hồi áp chảo sốt teriyaki ngọt mặn hài hòa, món Nhật giàu dinh dưỡng và hấp dẫn." },
+      { name: "Takoyaki", img: "https://drive.google.com/uc?export=view&id=1_kfOaEB1zKqNVl6-R13rZfWdk-1PRStN", desc: "Bánh bột tròn nhân bạch tuộc, phủ sốt mayo và rong biển – món street food trứ danh Nhật Bản." },
+      { name: "Onigiri", img: "https://drive.google.com/uc?export=view&id=1fAAg1-LX3TtJZNh52udIboh_w9tBfwlJ", desc: "Cơm nắm Nhật Bản hình tam giác, bọc rong biển, tiện lợi và dễ mang đi picnic." },
+      { name: "Cá kho tộ", img: "https://drive.google.com/uc?export=view&id=1oqlMPHNc7aoqgt53ahsDA9cKClQsauNq", desc: "Món Việt truyền thống, cá kho trong nồi đất cùng nước mắm, tiêu, ớt, ăn với cơm nóng thì hết sẩy." },
+      { name: "Ratatouille", img: "https://drive.google.com/uc?export=view&id=1jQ0adIe1Dj3MvmU85lK3Co96f6T2spo1", desc: "Món rau hầm đầy sắc màu của Pháp, kết hợp cà tím, bí ngòi, ớt chuông và sốt cà chua." },
+      { name: "Stir-fried Mixed Vegetables", img: "https://drive.google.com/uc?export=view&id=1yZttWA2_vd7RWkudN7RBkJPBcsWtFPVG", desc: "Rau củ xào thập cẩm – đơn giản, nhanh gọn nhưng giàu vitamin và chất xơ." },
+      { name: "Bánh tráng trộn", img: "https://drive.google.com/uc?export=view&id=1wqNS73m8EMy0lhRLV6q2_QcbxZPHnP_R", desc: "Món ăn vặt siêu hot của giới trẻ Việt, đủ vị chua cay mặn ngọt, ăn hoài không chán." },
+      { name: "Nem chua rán", img: "https://drive.google.com/uc?export=view&id=1r8UkprdbZkDe45Daaj2IdoyWb0DbU5CU", desc: "Nem chua chiên vàng giòn, ăn kèm tương ớt – món khoái khẩu của học sinh, sinh viên Hà Nội." },
+      { name: "Tokbokki", img: "https://drive.google.com/uc?export=view&id=1ZftmXkNBOEaCLa-jzD72TVZPfT9ESCog", desc: "Bánh gạo cay Hàn Quốc, dẻo mềm thấm sốt gochujang cay ngọt – món street food không thể bỏ lỡ." },
+      { name: "Hotteok", img: "https://drive.google.com/uc?export=view&id=1DYNcZN5IeE7dANhnDWxCni1u70GazLMR", desc: "Bánh rán Hàn Quốc nhân đường nâu và hạt, ngọt ngào và ấm bụng trong ngày lạnh." }
+    ];
+
+    function randomDish() {
+      const pick = dishes[Math.floor(Math.random() * dishes.length)];
+      document.getElementById("suggest").innerText = pick.name;
+      document.getElementById("dishImg").src = pick.img;
+      document.getElementById("desc").innerText = pick.desc;
+    }
+
+    window.onload = randomDish;
+  </script>
+</body>
+</html>
